@@ -1,0 +1,23 @@
+<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#f7f4ec"><title>拾頁｜自己的小說書架</title><link rel="stylesheet" href="style.css?v=6"></head>
+<body><header id="bar"><div class="bar-inner"><button id="home" class="wordmark">拾頁<span> / SHIH YE</span></button><div id="tools" hidden><button id="toc">目錄</button><button id="settings">閱讀設定</button><button id="driveSave" class="primary" hidden>儲存進度</button></div></div></header>
+<main id="shelf"><section class="hero"><div class="eyebrow">私人的小說書架</div><h1>在這裡，<br>翻開下一頁。</h1><p>將 PDF 重新排成適合閱讀的文字。將 PDF 排成可讀的章節。連接 Google 雲端硬碟後，只在妳按「儲存進度」時寫入書籍文字與閱讀位置。</p><div class="actions"><button class="primary" id="add">匯入 PDF</button><button id="backupOpen">匯入進度檔</button><button id="demo">試讀範例</button><input id="backupFile" type="file" accept=".json,application/json" hidden><input id="file" type="file" accept=".pdf,application/pdf" hidden></div><p class="notice" id="notice" role="status" hidden></p></section>
+<section class="library"><div class="section-head"><h2>我的書架</h2><span id="count"></span></div><div id="books"></div></section>
+</main>
+<main id="reading" hidden><div id="bookname" class="eyebrow"></div><h1 id="chaptertitle"></h1><article id="body"></article><nav id="end"><button id="prev">上一章</button><button id="lastToc">章節目錄</button><button id="next">下一章</button></nav></main>
+<div id="backupToast" role="status" hidden></div>
+<dialog id="driveDialog"><form id="driveForm"><div class="panelhead"><h2>Google 雲端硬碟設定</h2><button data-close="driveDialog" type="button">取消</button></div>
+<p>使用同一個 Google Cloud 專案，並將目前網站的來源加入「已授權的 JavaScript 來源」。不要填 OAuth Client Secret。</p>
+<label>Google OAuth 網頁用戶端 ID<input id="cfgClient" required autocomplete="off"></label>
+<label>Google Cloud 專案編號<input id="cfgProject" required inputmode="numeric" autocomplete="off"></label>
+<label>有限制的瀏覽器 API Key<input id="cfgKey" required autocomplete="off"></label>
+<label>拾頁資料夾連結或 ID<input id="cfgFolder" required autocomplete="off"></label>
+<p id="cfgError" role="status"></p><button class="primary">儲存設定</button></form></dialog>
+<dialog id="drawer"><div class="panelhead"><h2 id="drawerTitle"></h2><button data-close="drawer">關閉</button></div><div id="drawerBody"></div></dialog>
+<dialog id="prefs"><div class="panelhead"><h2>閱讀設定</h2><button data-close="prefs">關閉</button></div>
+<label>主題<select id="theme"><option value="paper">米色</option><option value="white">白色</option><option value="dark">深色</option></select></label>
+<label>字級 <output id="ovSize"></output><input id="size" type="range" min="16" max="32"></label>
+<label>行距 <output id="ovLine"></output><input id="line" type="range" min="1.45" max="2.7" step=".05"></label>
+<label>欄寬 <output id="ovWidth"></output><input id="width" type="range" min="360" max="900" step="20"></label></dialog>
+<dialog id="edit"><form id="editForm"><div class="panelhead"><h2 id="editTitle"></h2><button type="button" data-close="edit">取消</button></div><label>名稱<input id="editInput" required maxlength="180"></label><button class="primary">儲存</button></form></dialog>
+<dialog id="remove"><form method="dialog"><h2>從這個瀏覽器移除這本書？</h2><p>此操作會清除已匯入文字與閱讀進度，不會刪除原 PDF。</p><div class="actions"><button value="cancel">取消</button><button class="primary" value="delete">移除這本書</button></div></form></dialog>
+<script type="module" src="app.mjs?v=6"></script></body></html>
